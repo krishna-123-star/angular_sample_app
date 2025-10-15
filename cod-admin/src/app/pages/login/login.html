@@ -1,0 +1,22 @@
+<!-- src/app/pages/login/login.component.html -->
+<div class="login-root">
+   
+
+  <div class="right-panel">
+    <div class="login-card">
+      <h3>Login to the Admin Panel</h3>
+      <h1 class="welcome">Welcome</h1>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Username *</label>
+        <input formControlName="username" />
+
+        <label>Password *</label>
+        <input type="password" formControlName="password" />
+
+        <div class="error" *ngIf="error">{{ error }}</div>
+
+        <button type="submit" [disabled]="loading">{{ loading ? 'Logging in...' : 'Login' }}</button>
+      </form>
+  </div>
+</div>
