@@ -7,7 +7,6 @@ import { FormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { routes } from './app.routes';
-import { TokenInterceptor } from './interceptors/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,6 +18,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthInterceptor } from './interceptors/token-interceptor';
 
 
 
@@ -46,7 +46,7 @@ import { MatIconModule } from '@angular/material/icon';
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
-  { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true }
+  { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
   ],
   // bootstrap: [App]
 })

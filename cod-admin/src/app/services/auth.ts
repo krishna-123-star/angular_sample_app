@@ -43,10 +43,9 @@ return this.http.post<any>(`${this.baseUrl}/login`, payload).pipe(
     return localStorage.getItem(this.tokenKey);
   }
 
-  isLoggedIn(): boolean {
-  const t = this.getToken();
-  console.log('[AuthService] isLoggedIn token =', t);
-  return !!t;
+isLoggedIn(): boolean {
+  const token = this.getToken();
+  console.log('[AuthService] isLoggedIn token =', token);
+  return !!token;
 }
-
 }
