@@ -24,14 +24,14 @@
 /* Side nav links */
 .sidenav mat-nav-list a {
   display: flex;
-  align-items: center; /* ensures vertical centering */
-  gap: 12px; /* space between icon and text */
+  align-items: center; 
+  gap: 12px;
   font-size: 16px;
   padding: 10px 20px;
   border-radius: 6px;
   transition: background 0.3s;
   color: #fff;
-  line-height: 1.5; /* optional tweak */
+  line-height: 1.5; 
 }
 
 .sidenav mat-nav-list a span {
