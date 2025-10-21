@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,7 @@ export class AuthService {
       password,
       device_token: ['web_default_token']
     };
-return this.http.post<any>(`${this.baseUrl}/login`, payload).pipe(
+return this.http.post<any>(`${environment.baseUrl}/login`, payload).pipe(
   tap(response => {
     console.log('Login API Response:', response);
 
