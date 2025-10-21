@@ -14,7 +14,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { TableComponent } from '../../shared/components/tables/table';
-import { MatSidenavModule } from '@angular/material/sidenav'; // 👈 VERY IMPORTANT
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 interface Offer {
   id: string;
