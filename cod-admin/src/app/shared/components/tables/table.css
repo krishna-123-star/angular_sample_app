@@ -1,0 +1,8 @@
+.table-container {
+  overflow-x: auto;
+}
+.search-bar {
+  width: 300px;
+  margin: 16px 0;
+  display: block;
+}

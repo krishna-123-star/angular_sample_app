@@ -8,12 +8,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
-import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
+import { TableComponent } from '../../shared/components/tables/table';
+import { MatSidenavModule } from '@angular/material/sidenav'; // 👈 VERY IMPORTANT
 
 interface Offer {
   id: string;
@@ -33,8 +34,7 @@ interface Offer {
   imports: [CommonModule, MatToolbarModule,
     MatButtonModule,
     MatTableModule,
-  MatPaginator,
-MatToolbarModule,
+    MatToolbarModule,
     MatSidenavModule,
     MatButtonModule,
     MatTableModule,
@@ -43,7 +43,7 @@ MatToolbarModule,
     MatFormFieldModule,
     MatInputModule,
     MatListModule,
-  MatIconModule,MatCardModule],
+  MatIconModule,MatCardModule, TableComponent],
   templateUrl: './dashboar.html',
   styleUrl: './dashboar.css'
 })
