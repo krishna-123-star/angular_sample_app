@@ -1,0 +1,35 @@
+.reports-container {
+  padding: 16px;
+}
+
+.reports-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.status-completed {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.status-pending {
+  color: #f57c00;
+  font-weight: 500;
+}
