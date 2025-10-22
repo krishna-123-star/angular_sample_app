@@ -1,0 +1,95 @@
+<p>offers works!</p>
+<mat-card class="offer-card">
+  <mat-card-title>Offer Creation Wizard</mat-card-title>
+
+  <mat-tab-group [(selectedIndex)]="selectedTabIndex" animationDuration="300ms">
+    
+    <!-- Tab 1 -->
+    <mat-tab label="Basic Info">
+      <form [formGroup]="basic" class="tab-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Offer Name</mat-label>
+          <input matInput formControlName="offerName" placeholder="Enter offer name" />
+          <mat-error *ngIf="basic.get('offerName')?.invalid && basic.get('offerName')?.touched">
+            Offer name is required (min 3 characters)
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Coupon Code</mat-label>
+          <input matInput formControlName="couponCode" placeholder="Enter coupon code" />
+          <mat-error *ngIf="basic.get('couponCode')?.invalid && basic.get('couponCode')?.touched">
+            Coupon code is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" (click)="nextTab()" [disabled]="basic.invalid">Next</button>
+        </div>
+      </form>
+    </mat-tab>
+
+    <!-- Tab 2 -->
+    <mat-tab label="Offer Details">
+      <form [formGroup]="details" class="tab-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Discount Type</mat-label>
+          <mat-select formControlName="discountType">
+            <mat-option value="percentage">Percentage</mat-option>
+            <mat-option value="flat">Flat Amount</mat-option>
+          </mat-select>
+          <mat-error *ngIf="details.get('discountType')?.invalid">Select discount type</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Discount Value</mat-label>
+          <input matInput type="number" formControlName="discountValue" placeholder="Enter discount value" />
+          <mat-error *ngIf="details.get('discountValue')?.invalid">Enter valid discount value</mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-stroked-button color="accent" (click)="prevTab()">Back</button>
+          <button mat-flat-button color="primary" (click)="nextTab()" [disabled]="details.invalid">Next</button>
+        </div>
+      </form>
+    </mat-tab>
+
+    <!-- Tab 3 -->
+    <mat-tab label="Target Audience">
+      <form [formGroup]="target" class="tab-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Audience Type</mat-label>
+          <mat-select formControlName="audienceType">
+            <mat-option value="new-users">New Users</mat-option>
+            <mat-option value="existing-users">Existing Users</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Region</mat-label>
+          <input matInput formControlName="region" placeholder="Enter target region" />
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-stroked-button color="accent" (click)="prevTab()">Back</button>
+          <button mat-flat-button color="primary" (click)="nextTab()" [disabled]="target.invalid">Next</button>
+        </div>
+      </form>
+    </mat-tab>
+
+    <!-- Tab 4 -->
+    <mat-tab label="Confirmation">
+      <div class="confirm-tab">
+        <h3>Confirm Your Offer Details</h3>
+        <pre>{{ stepForm.value | json }}</pre>
+
+        <div class="actions">
+          <button mat-stroked-button color="accent" (click)="prevTab()">Back</button>
+          <button mat-flat-button color="primary" (click)="submitOffer()">
+            Submit
+          </button>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</mat-card>
